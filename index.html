@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujo de Automatización - Índigo del Sur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfbf7; /* Color crema suave tipo papel */
+            --ink-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --circle-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--ink-color);
+            display: inline-block;
+            padding: 0 20px 10px;
+            transform: rotate(-1deg); /* Ligera rotación para efecto natural */
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* Contenedor del diagrama */
+        .flow-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Estilo de cada paso (Nodo) */
+        .step {
+            flex: 1;
+            min-width: 220px;
+            max-width: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .circle {
+            width: 160px;
+            height: 160px;
+            background-color: var(--circle-bg);
+            border: 3px solid var(--ink-color);
+            border-radius: 50% 55% 52% 48% / 55% 50% 45% 55%; /* Forma irregular orgánica */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step:hover .circle {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .step-desc {
+            font-size: 1.1rem;
+            text-align: center;
+            background: #fff;
+            border: 2px dashed var(--ink-color);
+            padding: 10px;
+            border-radius: 10px;
+            width: 90%;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.05);
+        }
+
+        /* Flechas conectoras */
+        .arrow {
+            display: none; /* Oculto en móvil por defecto */
+            font-size: 2rem;
+            color: var(--ink-color);
+            margin-top: 60px;
+            align-self: flex-start;
+        }
+
+        /* Número del paso */
+        .step-number {
+            position: absolute;
+            top: 0;
+            left: 10px;
+            background: var(--ink-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transform: rotate(-10deg);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            font-size: 1rem;
+            border-top: 1px solid var(--ink-color);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        /* Responsividad para escritorio: Mostrar flechas */
+        @media (min-width: 900px) {
+            .arrow {
+                display: block;
+            }
+            .step {
+                max-width: 200px;
+            }
+        }
+        
+        /* Pequeños detalles "dibujados" */
+        .doodle {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            opacity: 0.7;
+        }
+        .d1 { top: -20px; right: -20px; transform: rotate(20deg); }
+        .d2 { bottom: -10px; left: -10px; transform: rotate(-15deg); }
+
+    </style>
+</head>
+<body>
+
+    <h1>Automatización de Reportes</h1>
+    <div class="subtitle">Caso de Estudio: Índigo del Sur &bull; Make + ChatGPT</div>
+
+    <div class="flow-container">
+        
+        <div class="step">
+            <div class="circle">
+                <div class="step-number">1</div>
+                <div class="icon">📂</div>
+                <div class="step-title">TRIGGER<br><small>Google Drive</small></div>
+                <span class="doodle d1">✨</span>
+            </div>
+            <div class="step-desc">
+                Detecta cuando subes un <strong>nuevo archivo Excel</strong> a la carpeta.
+            </div>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="step">
+            <div class="circle">
+                <div class="step-number">2</div>
+                <div class="icon">📊</div>
+                <div class="step-title">PROCESAR<br><small>Google Sheets</small></div>
+            </div>
+            <div class="step-desc">
+                Lee las filas y las convierte en un <strong>Array de datos</strong> estructurado.
+            </div>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="step">
+            <div class="circle">
+                <div class="step-number">3</div>
+                <div class="icon">🤖</div>
+                <div class="step-title">ANALIZAR<br><small>ChatGPT</small></div>
+                <span class="doodle d2">💡</span>
+            </div>
+            <div class="step-desc">
+                Rol: Analista.<br>
+                Analiza ventas, NPS y genera un <strong>resumen en HTML</strong>.
+            </div>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="step">
+            <div class="circle">
+                <div class="step-number">4</div>
+                <div class="icon">📧</div>
+                <div class="step-title">ENTREGA<br><small>Gmail</small></div>
+            </div>
+            <div class="step-desc">
+                Envía el reporte formateado directo a tu <strong>Bandeja de Entrada</strong>.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Hecho con ❤️ en Fundación Conecta | Automatiza lo aburrido, enfócate en lo importante.</p>
+    </footer>
+
+</body>
+</html>
